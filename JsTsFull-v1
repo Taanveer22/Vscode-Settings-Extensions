@@ -1,0 +1,190 @@
+{
+  // ═════ 1. General: updates, window size, JSON ═════
+  "update.mode": "default",
+  "window.zoomLevel": 2, // size of the whole VS Code window; use 1 for more space
+  "json.schemaDownload.enable": true, // suggestions in package.json, tsconfig.json
+
+  // ═════ 2. JavaScript / TypeScript (React, Next, Node, Express, Nest) ═════
+  "js/ts.format.enable": false, // Prettier formats instead
+  "js/ts.updateImportsOnPaste.enabled": true, // add imports when pasting code
+  "js/ts.updateImportsOnFileMove.enabled": "always", // fix imports on move or rename
+  "js/ts.suggest.autoImports": true,
+  "js/ts.suggest.completeFunctionCalls": true, // add parameters to function calls
+  "js/ts.suggest.includeAutomaticOptionalChainCompletions": true, // suggest ?.
+  "js/ts.suggest.jsdoc.enabled": true, // /** comment suggestions
+  "js/ts.preferences.jsxAttributeCompletionStyle": "auto",
+  "js/ts.preferences.importModuleSpecifier": "non-relative", // prefer @/ aliases
+
+  // ═════ 3. Tags and quotes ═════
+  "js/ts.autoClosingTags.enabled": true, // JSX / TSX
+  "html.autoClosingTags": true,
+  "js-auto-backticks.preferredStandardQuotes": "auto", // needs that extension
+
+  // ═════ 4. Typing and autocomplete ═════
+  "editor.autoClosingBrackets": "always",
+  "editor.autoClosingQuotes": "always",
+  "editor.autoClosingDelete": "always",
+  "editor.autoClosingOvertype": "always",
+  "editor.autoSurround": "languageDefined",
+  "editor.suggest.snippetsPreventQuickSuggestions": false,
+  "editor.suggest.preview": true,
+  "editor.acceptSuggestionOnCommitCharacter": true,
+  "editor.tabCompletion": "on",
+  "editor.snippetSuggestions": "top",
+  "editor.quickSuggestionsDelay": 0, // show suggestions immediately
+  "editor.hover.delay": 300,
+
+  // ═════ 5. Formatting and lint fixes (Prettier + ESLint) ═════
+  "editor.defaultFormatter": "esbenp.prettier-vscode",
+  "editor.formatOnSave": true,
+  "editor.formatOnPaste": true,
+  "editor.formatOnType": false,
+  "eslint.format.enable": false, // ESLint checks code, Prettier formats
+  "editor.codeActionsOnSave": {
+    "source.organizeImports": "explicit", // only when you save yourself
+    "source.fixAll.eslint": "explicit",
+  },
+
+  // ═════ 6. Prettier style (a project .prettierrc overrides these) ═════
+  "prettier.printWidth": 100,
+  "prettier.tabWidth": 2,
+  "prettier.useTabs": false,
+  "prettier.semi": true,
+  "prettier.singleQuote": true,
+  "prettier.trailingComma": "es5",
+  "prettier.bracketSpacing": true,
+  "prettier.arrowParens": "always",
+  "prettier.endOfLine": "auto",
+  "prettier.requireConfig": false,
+
+  // ═════ 7. Formatter for each language ═════
+  "[javascript]": { "editor.defaultFormatter": "esbenp.prettier-vscode" },
+  "[javascriptreact]": { "editor.defaultFormatter": "esbenp.prettier-vscode" },
+  "[typescript]": { "editor.defaultFormatter": "esbenp.prettier-vscode" },
+  "[typescriptreact]": { "editor.defaultFormatter": "esbenp.prettier-vscode" },
+  "[json]": { "editor.defaultFormatter": "esbenp.prettier-vscode" },
+  "[jsonc]": { "editor.defaultFormatter": "esbenp.prettier-vscode" },
+  "[html]": { "editor.defaultFormatter": "esbenp.prettier-vscode" },
+  "[css]": { "editor.defaultFormatter": "esbenp.prettier-vscode" },
+
+  // ═════ 8. Editor look and feel and font must be installed ═════
+  "editor.fontSize": 16,
+  "editor.fontFamily": "'Fira Code', monospace",
+  //  "editor.fontFamily": "'Ubuntu Sans Mono', 'Noto Sans Mono', 'Ubuntu Mono', 'DejaVu Sans Mono', monospace",
+  "editor.fontLigatures": false,
+  "editor.lineHeight": 26,
+  "editor.fontWeight": "400",
+  "editor.wordWrap": "on",
+  "editor.rulers": [], // guide line matching prettier.printWidth
+  "editor.inlineSuggest.enabled": true,
+  "editor.inlayHints.enabled": "on",
+  "editor.stickyScroll.enabled": true, // keep function name at the top
+  "editor.linkedEditing": true, // rename paired HTML tags together
+  "editor.bracketPairColorization.enabled": true,
+  "editor.guides.bracketPairs": "active",
+  "editor.cursorBlinking": "smooth",
+  "editor.cursorSmoothCaretAnimation": "on",
+  "editor.smoothScrolling": true,
+  "editor.minimap.enabled": false,
+  "diffEditor.ignoreTrimWhitespace": false,
+
+  // ═════ 9. Theme and colors ═════
+  "workbench.colorTheme": "Dark+",
+  "workbench.iconTheme": "material-icon-theme",
+  "workbench.tree.indent": 16,
+  "workbench.list.smoothScrolling": true,
+  "workbench.colorCustomizations": {
+    "editor.lineHighlightBackground": "#1073cf2d",
+    "editor.lineHighlightBorder": "#9fced11f",
+  },
+  "editor.tokenColorCustomizations": {
+    "textMateRules": [
+      // makes this part of .env files invisible; remove to see it
+      { "scope": "keyword.other.dotenv", "settings": { "foreground": "#FF000000" } },
+    ],
+  },
+
+  // ═════ 10. Emmet and Code Runner ═════
+  "emmet.includeLanguages": {
+    "javascript": "javascriptreact",
+    "typescript": "typescriptreact",
+  },
+  "emmet.triggerExpansionOnTab": true,
+  "code-runner.executorMap": { "typescript": "tsx" }, // needs tsx installed
+
+  // ═════ 11. Terminal ═════
+  "terminal.integrated.defaultProfile.windows": "Git Bash",
+  "terminal.integrated.defaultProfile.linux": "bash",
+  "terminal.integrated.profiles.linux": {
+    "bash": { "path": "/usr/bin/bash" },
+    "zsh": { "path": "zsh" },
+    "fish": { "path": "fish" },
+    "tmux": { "path": "tmux", "icon": "terminal-tmux" },
+    "pwsh": { "path": "pwsh", "icon": "terminal-powershell" },
+  },
+  "terminal.integrated.fontSize": 16,
+  "terminal.integrated.lineHeight": 24,
+  "terminal.integrated.cursorBlinking": true,
+  "terminal.integrated.smoothScrolling": true,
+  "terminal.integrated.copyOnSelection": true,
+
+  // ═════ 12. Files and search ═════
+  "files.autoSave": "onFocusChange",
+  "files.associations": { ".env*": "dotenv" },
+  "files.exclude": {
+    "**/.DS_Store": true,
+    "**/.git": true,
+    "**/.cache": true,
+    "**/node_modules": false,
+    "**/dist": false,
+    "**/build": false,
+    "**/coverage": true,
+    "**/*.log": true,
+  },
+  "search.exclude": {
+    "**/.git": true,
+    "**/node_modules": true,
+    "**/.cache": true,
+    "**/dist": true,
+    "**/build": true,
+    "**/coverage": true,
+    "**/*.log": true,
+  },
+
+  // ═════ 13. Explorer: group related files ═════
+  "explorer.confirmDelete": false, // deletes without asking
+  "explorer.fileNesting.enabled": true,
+  "explorer.fileNesting.patterns": {
+    "package.json": "package-lock.json, pnpm-lock.yaml, yarn.lock, .env*, .eslint*, eslint.config.*, .prettier*, tsconfig*.json, next.config.*, vite.config.*, nest-cli.json, firebase.json, .firebaserc",
+    "*.js": "${capture}.test.js, ${capture}.spec.js",
+    "*.jsx": "${capture}.test.jsx, ${capture}.spec.jsx",
+    "*.ts": "${capture}.test.ts, ${capture}.spec.ts",
+    "*.tsx": "${capture}.test.tsx, ${capture}.spec.tsx",
+  },
+
+  // ═════ 14. Git ═════
+  "git.autofetch": true,
+  "git.autofetchPeriod": 60, // seconds
+  "git.decorations.enabled": true,
+  "git.enableSmartCommit": true, // commits all changes if nothing is staged
+  "git.confirmSync": false,
+
+  // ═════ 15. Debugging (Node, Express, Nest) ═════
+  "debug.javascript.autoAttachFilter": "smart",
+
+  // ═════ 16. Extensions and security ═════
+  "extensions.ignoreRecommendations": false,
+  "security.workspace.trust.untrustedFiles": "newWindow",
+  "workbench.browser.openLocalhostLinks": false,
+
+  // ═════ 17. GitHub Copilot ═════
+  "github.copilot.nextEditSuggestions.enabled": true,
+  "github.copilot.nextEditSuggestions.eagerness": "low",
+  "github.copilot.enable": {
+    "*": false, // inline completions off; true turns them on
+    "plaintext": false,
+    "markdown": false,
+    "scminput": false,
+    "javascriptreact": false, // remove to allow them in .jsx
+  },
+}
